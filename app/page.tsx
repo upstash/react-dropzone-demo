@@ -8,9 +8,16 @@ export default function Page() {
     <main>
       <h1>Drop images, get URLs</h1>
 
-      <div {...getRootProps({ role: 'button', className: 'dropzone', 'data-drag': isDragReject ? 'reject' : isDragActive ? 'accept' : undefined })}>
+      <div
+        {...getRootProps({
+          role: 'button',
+          'aria-label': 'Upload images',
+          className: 'dropzone',
+          'data-drag': isDragReject ? 'reject' : isDragActive ? 'accept' : undefined,
+        })}
+      >
         <input {...getInputProps()} />
-        {isDragReject ? 'Only images, please' : 'Drop images here, or click to pick'}
+        Drop images here, or click to pick
       </div>
 
       <ul aria-live="polite">
@@ -20,13 +27,11 @@ export default function Page() {
           return (
             <li key={upload.id}>
               {thumbnail && <img src={thumbnail} alt="" />}
-              {upload.status === 'done' ? (
-                <a href={upload.blob.url} target="_blank">{upload.blob.path}</a>
-              ) : upload.status === 'error' ? (
-                <p className="error">{upload.file.name}: {upload.error.message}</p>
-              ) : (
-                <progress value={upload.percent} max={100} aria-label={upload.file.name} />
-              )}
+              <div>
+                {upload.status === 'done' ? <a href={upload.blob.url} target="_blank">{upload.file.name}</a> : upload.file.name}
+                {upload.pending && <progress value={upload.percent} max={100} aria-label={upload.file.name} />}
+                {upload.status === 'error' && <p className="error">{upload.error.message}</p>}
+              </div>
             </li>
           );
         })}
