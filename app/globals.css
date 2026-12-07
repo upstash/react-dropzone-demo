@@ -1,61 +1,194 @@
 :root {
   color-scheme: light dark;
-  font-family: system-ui, sans-serif;
+  --bg: light-dark(#f4f4f5, #09090b);
+  --card: light-dark(#ffffff, #18181b);
+  --line: light-dark(#e4e4e7, #27272a);
+  --text: light-dark(#18181b, #fafafa);
+  --muted: light-dark(#71717a, #a1a1aa);
+  --dash: light-dark(#d4d4d8, #3f3f46);
+  --zone: light-dark(#fafafa, #1c1c1f);
+  --accept: light-dark(#059669, #34d399);
+  --reject: light-dark(#e11d48, #fb7185);
+  --upload-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3m0 0L7 8m5-5 5 5'/%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3C/svg%3E");
+  --file-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6'/%3E%3C/svg%3E");
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 main {
-  max-width: 36rem;
+  max-width: 32rem;
   margin: 4rem auto;
-  padding: 0 1.25rem;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.12);
 }
 
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* The drop area: an upload icon above the text, green or red while a file is dragged over it. */
 .dropzone {
-  padding: 3rem 1.5rem;
-  border: 2px dashed #71717a;
-  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  border: 1.5px dashed var(--dash);
+  border-radius: 0.875rem;
+  background: var(--zone);
+  color: var(--muted);
+  font-weight: 500;
   text-align: center;
   cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.dropzone::before {
+  content: '';
+  width: 1.75rem;
+  height: 1.75rem;
+  background: currentColor;
+  mask: var(--upload-icon) center / contain no-repeat;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible {
+  border-color: var(--muted);
+  background: var(--card);
+  color: var(--text);
+  outline: none;
 }
 
 .dropzone[data-drag='accept'] {
   border-style: solid;
-  border-color: #059669;
+  border-color: var(--accept);
+  background: color-mix(in srgb, var(--accept) 8%, transparent);
+  color: var(--accept);
 }
 
 .dropzone[data-drag='reject'] {
-  border-color: #e11d48;
+  border-color: var(--reject);
+  background: color-mix(in srgb, var(--reject) 8%, transparent);
+  color: var(--reject);
 }
 
+/* The list of uploads: one row per file, a thumbnail or a file tile on the left. */
 ul {
+  margin: 1rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+ul:empty {
+  display: none;
 }
 
 li {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-top: 0.75rem;
+  gap: 0.875rem;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  font-weight: 500;
   overflow-wrap: anywhere;
+  animation: row-in 0.25s ease-out;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+li:first-child {
+  border-top: 0;
+}
+
+li img,
+li:not(:has(img))::before {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  object-fit: cover;
 }
 
 li img {
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 0.5rem;
-  object-fit: cover;
+  outline: 1px solid rgb(0 0 0 / 0.08);
+  outline-offset: -1px;
+}
+
+li:not(:has(img))::before {
+  content: '';
+  background: var(--reject);
+  mask: var(--file-icon) center / 1.25rem no-repeat, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.2;
 }
 
 li div {
   flex: 1;
+  min-width: 0;
 }
 
-li progress {
+li a {
+  color: inherit;
+  text-decoration: none;
+}
+
+li a::after {
+  content: ' \2197';
+  color: var(--muted);
+}
+
+li a:hover {
+  text-decoration: underline;
+}
+
+progress {
   display: block;
   width: 100%;
+  height: 0.375rem;
+  margin-top: 0.5rem;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+progress::-webkit-progress-value {
+  background: var(--accept);
+  border-radius: 999px;
+  transition: width 0.2s;
+}
+
+progress::-moz-progress-bar {
+  background: var(--accept);
+  border-radius: 999px;
 }
 
 .error {
-  margin: 0.25rem 0 0;
-  color: light-dark(#e11d48, #fb7185);
+  margin: 0.125rem 0 0;
+  color: var(--reject);
+  font-weight: 400;
 }

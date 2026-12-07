@@ -1,6 +1,6 @@
 # react-dropzone-demo
 
-Drag-and-drop image uploads to [Upstash Blob](https://upstash.com/docs/blob) in two files: an 18-line route and a 41-line page, plus a little plain CSS.
+Drag-and-drop image uploads to [Upstash Blob](https://upstash.com/docs/blob) in two files: an 18-line route and a 41-line page, styled with plain CSS.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/demo-dark.gif" />
