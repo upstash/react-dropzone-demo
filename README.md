@@ -3,8 +3,8 @@
 Drag-and-drop image uploads to [Upstash Blob](https://upstash.com/docs/blob) in two files: an 18-line route and a 41-line page, plus a little plain CSS.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/demo-dark.png" />
-  <img src="./.github/assets/demo-light.png" alt="Three dropped images uploaded, with thumbnails and links to their public URLs, and a text file refused as the wrong type" width="576" />
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/demo-dark.gif" />
+  <img src="./.github/assets/demo-light.gif" alt="Three images dragged onto the dropzone upload with progress bars and turn into links to their public URLs, then a dragged text file is refused as the wrong type" width="576" />
 </picture>
 
 Files go straight from the browser to the bucket. The route only signs each upload and sets the limits; the page is a [`@upstash/react-dropzone`](https://github.com/upstash/react-dropzone) with progress, thumbnails and errors.
