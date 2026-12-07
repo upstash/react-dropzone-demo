@@ -18,6 +18,7 @@ main {
 }
 
 .dropzone[data-drag='accept'] {
+  border-style: solid;
   border-color: #059669;
 }
 

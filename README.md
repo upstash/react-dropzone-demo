@@ -68,7 +68,7 @@ export default function Page() {
       <div
         {...getRootProps({
           role: 'button',
-          'aria-label': 'Upload images',
+          'aria-label': 'Drop images here, or click to pick',
           className: 'dropzone',
           'data-drag': isDragReject ? 'reject' : isDragActive ? 'accept' : undefined,
         })}
