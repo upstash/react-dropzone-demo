@@ -1,9 +1,53 @@
-@import 'tailwindcss';
-
 :root {
   color-scheme: light dark;
+  font-family: system-ui, sans-serif;
 }
 
-@theme {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+main {
+  max-width: 36rem;
+  margin: 4rem auto;
+  padding: 0 1.25rem;
+}
+
+.dropzone {
+  padding: 3rem 1.5rem;
+  border: 2px dashed #a1a1aa;
+  border-radius: 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropzone[data-drag='accept'] {
+  border-color: #10b981;
+}
+
+.dropzone[data-drag='reject'] {
+  border-color: #f43f5e;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+li img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+li progress {
+  flex: 1;
+}
+
+.error {
+  color: #f43f5e;
 }
